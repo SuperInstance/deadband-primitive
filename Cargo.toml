@@ -1,0 +1,14 @@
+[package]
+name = "deadband-primitive"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Deadband/hysteresis filter as a provable primitive: a no-chatter bound on event count from total variation"
+repository = "https://github.com/SuperInstance/deadband-primitive"
+homepage = "https://github.com/SuperInstance/deadband-primitive"
+documentation = "https://docs.rs/deadband-primitive"
+keywords = ["deadband","hysteresis","filter","no-chatter"]
+categories = ["algorithms","embedded"]
+readme = "README.md"
+
+[dependencies]
