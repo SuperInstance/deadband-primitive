@@ -7,7 +7,7 @@
 - `Schmitt`: two-threshold switch; flips obey the same bound with width=hi−lo; noise not reaching the far rail cannot chatter it.
 - Receipt verification is O(1) arithmetic anyone can redo.
 
-## Worked example (measured, ProArt)
+## Worked example (measured, ProArt + Thor identical)
 ```
 100k samples sin + small noise, width 0.5: 96 events, TV=475.9, bound 1+TV/width=952.8, receipt verifies. Adversarial: 100k noise samples amplitude <width/2 around constant -> exactly 1 event; bound holds on 50 adversarial walks x 20k steps.
 ```
