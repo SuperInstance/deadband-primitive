@@ -22,4 +22,20 @@ SCOUTING.md second lane (crates.io verified 2026-12-27): `hysteresis` 10k dl, la
 ## Synergy
 No-chatter primitive for fleet telemetry/agent loops (deadband is a core Casey vocabulary term); pairs with anytime-valid drift monitors. Siblings in multivalued-logic README.
 
+## Not this? Look next
+
+- Need hysteresis in a *control loop* with dynamics/stability analysis? This crate is only the emit-on-move primitive (`Deadband`, `Schmitt`) with an event-count theorem; it models no plant.
+- Need statistical drift detection (is the mean changing?) rather than movement gating? Use [anytime-valid](https://github.com/SuperInstance/anytime-valid). Deadband bounds #events ≤ 1 + TV/width; it tests no hypothesis.
+- Need compression of the emitted stream? Events are `(index, value)` pairs; coding them is [entropy-codec](https://github.com/SuperInstance/entropy-codec)'s job. A signal with infinite total variation gets a vacuous bound — correctly.
+
+## Goes with
+
+Recipe: noisy sensor → `Deadband` (width > 2×noise amplitude ⇒ zero spurious events after the first) → sparse events → [anytime-valid](https://github.com/SuperInstance/anytime-valid) e-process for drift, or [conservation-core](https://github.com/SuperInstance/conservation-core) `Ledger` if events move a conserved budget. Every run's `Receipt` (width, events, total_variation) is O(1)-checkable by the receiver.
+
+## Help improve / expand
+
+- Adaptive width with a stated invariant (bound must survive adaptation or be restated): done when adversarial-walk tests still verify receipts.
+- Multi-channel deadband (vector norm vs per-coordinate): state which TV the bound uses; test both.
+- A trace where events exceed 1 + TV/width falsifies the theorem — submit the trace.
+
 MIT. Zero dependencies.
